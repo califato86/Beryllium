@@ -1,0 +1,68 @@
+name: Bug Report / Crash
+description: Report a crash, world corruption issue, or compatibility bug with Beryllium
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing **Beryllium**! Since this mod messes directly with chunk generation and region storage (`BRG` format), logs and hardware specs help massively.
+
+  - type: input
+    id: mod_version
+    attributes:
+      label: Beryllium Version
+      description: Which version of Beryllium are you running?
+      placeholder: "e.g., 0.1.1-alpha.1"
+    validations:
+      required: true
+
+  - type: input
+    id: mc_version
+    attributes:
+      label: Minecraft & Fabric Loader Version
+      placeholder: "e.g., Minecraft 26.2 / Fabric Loader 0.16.x"
+    validations:
+      required: true
+
+  - type: input
+    id: cpu_os
+    attributes:
+      label: CPU Model & OS
+      description: Very important for SIMD / AVX / compatibility mode checks!
+      placeholder: "e.g., AMD Athlon II P360 (Linux x64) or Intel i5-10210U (Windows 11)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: other_perf_mods
+    attributes:
+      label: Other Worldgen / Storage Mods Installed
+      multiple: true
+      options:
+        - None (Beryllium only)
+        - C2ME (Standard)
+        - C2ME (OpenCL enabled)
+        - Chunky
+        - Lithium
+        - Sodium
+        - Other (list below)
+    validations:
+      required: true
+
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened?
+      description: Explain what you were doing when the bug happened (e.g., starting server, pre-genning with Chunky, converting MCA <-> BRG, quitting world).
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Crash Report / latest.log
+      description: Paste the relevant error stack trace or link to mclo.gs / pastebin.
+      render: shell
+    validations:
+      required: true
